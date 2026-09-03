@@ -18,7 +18,7 @@ Services holds the `fetch` requests to the USGS API. There `fetchQuakes` (which 
 
 ## Live
 
-To see this application live, access [here](https://earthquakes-map-saulo.netlify.com/)
+To see this application live, access [here](https://earthquakes-map.netlify.app/)
 
 ## Screenshots
 
