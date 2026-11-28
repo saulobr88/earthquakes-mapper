@@ -1,4 +1,5 @@
 import './App.css'
+import './Modal.css'
 
 import EarthquakesContainer from '@/components/EarthquakesContainer';
 

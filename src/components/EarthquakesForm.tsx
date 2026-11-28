@@ -1,12 +1,23 @@
-export function EarthquakesForm() {
+import { minMagnitude, getStartDateToInputCalendar, getEndDateToInputCalendar } from "@/services/earthquakes";
+
+interface EarthquakesFormProps {
+    onFilter: (event: React.SubmitEvent<HTMLFormElement>) => void;
+}
+
+export function EarthquakesForm({ onFilter }: EarthquakesFormProps) {
     
+    const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        onFilter(event);
+    }
+
     return(
         <div>
         <h3>Filter Earthquakes:</h3>
-        <form>
+        <form onSubmit={handleSubmit}>
             <label className="filter-column">Minimum Magnitude</label>
             <br/>
-            <select name="magnitude">
+            <select name="magnitude" defaultValue={minMagnitude}>
             <option value="3">3</option>
             <option value="4">4</option>
             <option value="5">5</option>
@@ -17,8 +28,8 @@ export function EarthquakesForm() {
         <br/>
         <br/>
             <label className="filter-column">Date Range:</label><br/>
-            <input type="date" name="min" /><br/>
-            <input type="date" name="max" /><br/>
+            <input type="date" name="min" defaultValue={getStartDateToInputCalendar()} /><br/>
+            <input type="date" name="max" defaultValue={getEndDateToInputCalendar()} /><br/>
             <br/>
         <input type="submit" className="myButton"/>
         </form>
