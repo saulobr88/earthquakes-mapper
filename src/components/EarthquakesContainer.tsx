@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import {APIProvider, Map} from '@vis.gl/react-google-maps';
-import { fetchQuakes } from '@/services/earthquakes';
+import EarthquakesMap from "@/components/EarthquakesMap";
+import { fetchQuakes, searchQuakes } from '@/services/earthquakes';
 import { type EarthquakeUsgsGovResponse } from '@/types/earthquake';
 import EarthquakesForm from '@/components/EarthquakesForm';
 
@@ -8,8 +8,6 @@ function EarthquakesContainer() {
     const [data, setData] = useState<EarthquakeUsgsGovResponse | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<Error | null>(null);
-
-    const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
     useEffect(() => { 
         let cancelled = false;
@@ -37,26 +35,25 @@ function EarthquakesContainer() {
         };
     }, []);
 
+    const onFilter = (event: React.SubmitEvent<HTMLFormElement>) => {
+        searchQuakes(event)
+          .then((json) => {
+            setData(json);
+        });
+    }
+
     return (
         <div className="EarthquakesContainer">
-        <h1><span role="img" aria-label="Globe">🌐</span> Earthquake Mapper (WIP) </h1>
+        <h1><span role="img" aria-label="Globe">🌐</span> Earthquake Mapper </h1>
         <div>
-            Controle:
-            { loading && (<>Carregando...</>)}
-            { error && (<>Erro: {error?.message}</>)}
-            { data && (<>Dados carregados</>)}
+            For control:
+            { loading && (<>Loading...</>)}
+            { error && (<>Error: {error?.message}</>)}
+            { data && (<>{data.features.length} earthquakes found.</>)}
         </div>
         <div className="wrapper">
-            <EarthquakesForm />
-            <APIProvider apiKey={API_KEY}>
-                <Map
-                    style={{width: '85vw', height: '75vh'}}
-                    defaultCenter={{lat: 22.54992, lng: 0}}
-                    defaultZoom={3}
-                    gestureHandling='greedy'
-                    mapId='hybrid'
-                />
-            </APIProvider>
+            <EarthquakesForm onFilter={onFilter} />
+            <EarthquakesMap data={data} />
         </div>
         
         <p>
